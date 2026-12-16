@@ -1,0 +1,260 @@
+{
+  "id": "habit",
+  "title": "The 6 AM run that never happens",
+  "emoji": "🏃",
+  "audience": "adult",
+  "domain": "Habit",
+  "level": 1,
+  "minutes": 7,
+  "order": 1,
+  "problem": "Sam set a 6:00 AM alarm to run 5 km three times a week. Seven weeks later: 4 runs out of 21 planned. Sam's verdict: \"I just lack discipline.\" Let's check whether that is the real problem.",
+  "goal": {
+    "prompt": "What is Sam actually trying to achieve?",
+    "options": [
+      {
+        "text": "Wake up at 6:00 AM every day.",
+        "kind": "solution",
+        "why": "That's a method wearing a goal costume. It quietly assumes the morning is the only time that works."
+      },
+      {
+        "text": "Stop feeling guilty about skipped runs.",
+        "kind": "symptom",
+        "why": "Guilt is the smoke, not the fire. Removing guilt alone would leave Sam moving even less."
+      },
+      {
+        "text": "Move about 150 minutes a week, in a way Sam still does 6 months from now.",
+        "kind": "real",
+        "why": "Measurable, about the outcome (movement), and it includes the hard part: lasting. A common public-health guideline is around 150 minutes of moderate activity a week."
+      }
+    ]
+  },
+  "layers": [
+    {
+      "why": "Why didn't the runs happen?",
+      "branches": [
+        {
+          "text": "The alarm got snoozed",
+          "claims": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "text": "It felt awful when it went off",
+          "claims": [
+            "c3",
+            "c4"
+          ]
+        }
+      ]
+    },
+    {
+      "why": "Why was getting up so hard?",
+      "branches": [
+        {
+          "text": "Late nights",
+          "claims": [
+            "c5",
+            "c6"
+          ]
+        }
+      ]
+    },
+    {
+      "why": "Why does it feel like a discipline problem?",
+      "branches": [
+        {
+          "text": "The story Sam tells",
+          "claims": [
+            "c7",
+            "c8"
+          ]
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Sam's sleep app shows bedtime after midnight on 5 of the last 7 nights.",
+      "kind": "fact",
+      "why": "It's measured, and anyone could check the same log."
+    },
+    {
+      "id": "c2",
+      "text": "Serious runners train first thing in the morning.",
+      "kind": "assumption",
+      "why": "A borrowed rule. Plenty of people move at lunch or after work.",
+      "crack": {
+        "breaker": 2,
+        "finding": "The 'morning' rule came from a productivity video, not from Sam's week. The body doesn't care about the clock; the best time is the one Sam actually shows up for.",
+        "verdict": "inherited"
+      }
+    },
+    {
+      "id": "c3",
+      "text": "At 6:00 AM this month it is dark and about 4 °C outside.",
+      "kind": "fact",
+      "why": "Weather and sunrise are checkable."
+    },
+    {
+      "id": "c4",
+      "text": "If I can't do the full 5 km, the run doesn't count.",
+      "kind": "assumption",
+      "why": "Sam invented the 5 km cut-off; nothing outside Sam enforces it.",
+      "crack": {
+        "breaker": 3,
+        "finding": "5 km was a number picked from a race app. A 20-minute brisk walk still counts as movement. The all-or-nothing rule turned every 'small day' into a 'zero day'.",
+        "verdict": "inherited"
+      }
+    },
+    {
+      "id": "c5",
+      "text": "Phone screen-time shows about 50 minutes of scrolling in bed each night.",
+      "kind": "fact",
+      "why": "Measured by the phone itself."
+    },
+    {
+      "id": "c6",
+      "text": "Evenings are the only time to unwind, so bedtime can't move.",
+      "kind": "assumption",
+      "why": "It sounds like a fixed limit, but it's a choice about how the evening is spent.",
+      "crack": {
+        "breaker": 0,
+        "finding": "The log says 50 minutes go to scrolling in bed, which isn't unwinding Sam would choose on purpose. The free time exists; it's already spent.",
+        "verdict": "partly"
+      }
+    },
+    {
+      "id": "c7",
+      "text": "People who succeed at habits just have more willpower.",
+      "kind": "assumption",
+      "why": "A popular story, not something Sam measured.",
+      "crack": {
+        "breaker": 1,
+        "finding": "If willpower were the key, Sam's 4 good runs would look random. They weren't: on every one, clothes were laid out the night before, and 3 were with a friend. Setup beat willpower.",
+        "verdict": "inherited"
+      }
+    },
+    {
+      "id": "c8",
+      "text": "On all 4 days Sam did run, the clothes were laid out the night before; 3 of them were with a friend.",
+      "kind": "fact",
+      "why": "Sam's own record of what was different on good days."
+    }
+  ],
+  "fermi": {
+    "question": "Roughly how many minutes per week does Sam spend scrolling in bed?",
+    "unit": "minutes / week",
+    "min": 0,
+    "max": 1000,
+    "step": 10,
+    "answer": 350,
+    "steps": [
+      "About 50 minutes a night (screen-time report).",
+      "× 7 nights.",
+      "≈ 350 minutes a week, more than twice the 150-minute movement goal. Time isn't the constraint; where it goes is."
+    ]
+  },
+  "blocks": [
+    {
+      "id": "b1",
+      "text": "Move the alarm 30 minutes earlier, to 5:30 AM.",
+      "needs": [
+        "c2"
+      ]
+    },
+    {
+      "id": "b2",
+      "text": "Phone charges in the kitchen from 10:30 PM.",
+      "needs": [
+        "c5",
+        "c1"
+      ]
+    },
+    {
+      "id": "b3",
+      "text": "20-minute walk straight after work, shoes packed in the bag.",
+      "needs": [
+        "c8",
+        "c3"
+      ]
+    },
+    {
+      "id": "b4",
+      "text": "Weekend run with a friend, any distance counts.",
+      "needs": [
+        "c8"
+      ]
+    },
+    {
+      "id": "b5",
+      "text": "Buy a $200 smartwatch for motivation.",
+      "needs": [
+        "c7"
+      ]
+    },
+    {
+      "id": "b6",
+      "text": "Only log runs of 5 km or more.",
+      "needs": [
+        "c4"
+      ]
+    }
+  ],
+  "minimum": {
+    "blocks": [
+      "b2",
+      "b3"
+    ],
+    "text": "Two moves carry almost all the weight: get the phone out of the bedroom (fixes sleep timing) and attach movement to something that already happens daily (leaving work). Everything else is optional.",
+    "unit": "minutes of movement per week",
+    "bars": [
+      {
+        "label": "Old plan, as it actually went",
+        "value": 17
+      },
+      {
+        "label": "Lean plan: 5 walks × 20 min + 1 weekend run",
+        "value": 140
+      }
+    ]
+  },
+  "postmortem": {
+    "prompt": "What did you (or Sam) believe that turned out wrong?",
+    "examples": [
+      "I believed the problem was discipline. The data pointed at sleep timing and setup.",
+      "I copied someone else's schedule instead of designing around my own week.",
+      "I treated 'small' as 'failed', so small days became zero days."
+    ]
+  },
+  "twin": {
+    "title": "The guitar that stays in its case",
+    "surface": "Daily 30-minute guitar practice keeps slipping.",
+    "claims": [
+      {
+        "text": "Practice happened on the 3 days the guitar was already out on a stand.",
+        "kind": "fact",
+        "why": "Observed pattern from the practice log."
+      },
+      {
+        "text": "Practice only counts if it lasts 30 minutes.",
+        "kind": "assumption",
+        "why": "Self-made cut-off, like Sam's 5 km rule."
+      },
+      {
+        "text": "Real musicians practise in the morning.",
+        "kind": "assumption",
+        "why": "Borrowed schedule, like the 6 AM run."
+      },
+      {
+        "text": "The guitar lives in a zipped case at the back of the closet.",
+        "kind": "fact",
+        "why": "Checkable setup detail."
+      }
+    ],
+    "mapping": "Same skeleton as Sam's run: an all-or-nothing size rule plus a borrowed schedule, while the real lever is setup. Clothes laid out ↔ guitar on a stand."
+  },
+  "sources": [],
+  "license": "MIT"
+}

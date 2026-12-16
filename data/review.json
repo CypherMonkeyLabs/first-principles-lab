@@ -1,0 +1,62 @@
+[
+  {
+    "text": "We've always printed the weekly report on paper.",
+    "best": 2,
+    "insight": "Ask who started it and why. If the reason was 'no shared screen in 2009', it may be gone."
+  },
+  {
+    "text": "The bug must be in the new code; the old code never breaks.",
+    "best": 0,
+    "insight": "What evidence says the old code is fine? Check the logs before trusting memory."
+  },
+  {
+    "text": "Good coffee needs an expensive machine.",
+    "best": 3,
+    "insight": "Physics needs hot water, ground beans and time. The price tag is a habit of the market."
+  },
+  {
+    "text": "If I don't reply to emails within 5 minutes, people will think I'm lazy.",
+    "best": 1,
+    "insight": "What would make this false? Anyone who replies in an hour and is respected. Plenty are."
+  },
+  {
+    "text": "Our app needs a login screen before people can see anything.",
+    "best": 4,
+    "insight": "Starting from zero, would you hide the value behind a wall? Maybe only for saving."
+  },
+  {
+    "text": "You need a gym membership to get strong.",
+    "best": 3,
+    "insight": "Muscles respond to load, not to buildings. Body weight and a backpack are load."
+  },
+  {
+    "text": "This meeting has to be an hour.",
+    "best": 2,
+    "insight": "Calendars default to 60 minutes. Who decided the agenda needs that much?"
+  },
+  {
+    "text": "Customers want more features.",
+    "best": 0,
+    "insight": "How do you know? Look at what they actually use and ask what they tried to do."
+  },
+  {
+    "text": "I'm bad at maths.",
+    "best": 1,
+    "insight": "What would have to be true for that to be false? Remember a time you split a bill or doubled a recipe."
+  },
+  {
+    "text": "The printer is broken, we need a new one.",
+    "best": 0,
+    "insight": "Evidence first: paper jam? Driver? Cable? Most 'broken' printers have one small cause."
+  },
+  {
+    "text": "We should rent a bigger office because the team feels cramped.",
+    "best": 4,
+    "insight": "From zero: would you choose a bigger office, or two quiet days at home each week?"
+  },
+  {
+    "text": "A good essay must be five paragraphs.",
+    "best": 2,
+    "insight": "That rule came from school worksheets. Readers need a clear point, not a paragraph count."
+  }
+]

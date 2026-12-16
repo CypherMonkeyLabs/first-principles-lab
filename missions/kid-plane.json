@@ -1,0 +1,164 @@
+{
+  "id": "kid-plane",
+  "title": "The paper plane that nose-dives",
+  "emoji": "✈️",
+  "audience": "kid",
+  "domain": "Playground",
+  "level": 2,
+  "minutes": 5,
+  "order": 7,
+  "problem": "Leo's paper plane dives straight into the grass. His friend's plane glides across the whole playground. What's different?",
+  "goal": {
+    "prompt": "What does Leo really want?",
+    "options": [
+      {
+        "text": "Throw it as hard as he can.",
+        "kind": "solution",
+        "why": "That's a guess at a fix, not the goal."
+      },
+      {
+        "text": "Stop his friend from winning.",
+        "kind": "symptom",
+        "why": "Winning isn't the real problem, the dive is!"
+      },
+      {
+        "text": "A plane that glides a long way.",
+        "kind": "real",
+        "why": "Yes! That's the real goal. 🎯"
+      }
+    ]
+  },
+  "layers": [
+    {
+      "why": "Why does it dive?",
+      "branches": [
+        {
+          "text": "How it flies",
+          "claims": [
+            "c1",
+            "c2"
+          ]
+        }
+      ]
+    },
+    {
+      "why": "Why is the friend's plane better?",
+      "branches": [
+        {
+          "text": "Looking closely",
+          "claims": [
+            "c3"
+          ]
+        }
+      ]
+    },
+    {
+      "why": "Why do we think bigger is better?",
+      "branches": [
+        {
+          "text": "Our guesses",
+          "claims": [
+            "c4"
+          ]
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "emoji": "📉",
+      "text": "Leo's plane points down right after he lets go.",
+      "kind": "fact",
+      "why": "We all saw it."
+    },
+    {
+      "id": "c2",
+      "emoji": "💪",
+      "text": "Throwing harder always makes it fly farther.",
+      "kind": "assumption",
+      "why": "Let's test it!",
+      "crack": {
+        "breaker": 1,
+        "finding": "We tried a gentle throw and a hard throw. The hard one dived even faster! Harder isn't always better.",
+        "verdict": "inherited"
+      }
+    },
+    {
+      "id": "c3",
+      "emoji": "🔍",
+      "text": "The friend's plane has its wings bent a tiny bit up at the back.",
+      "kind": "fact",
+      "why": "Look at the two planes side by side."
+    },
+    {
+      "id": "c4",
+      "emoji": "📏",
+      "text": "A bigger plane always flies better.",
+      "kind": "assumption",
+      "why": "Is that true? Let's check.",
+      "crack": {
+        "breaker": 0,
+        "finding": "How do we know? We don't! The friend's plane is smaller and flies better.",
+        "verdict": "inherited"
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "id": "b1",
+      "text": "✂️ Bend the back of the wings up a tiny bit.",
+      "needs": [
+        "c3"
+      ]
+    },
+    {
+      "id": "b2",
+      "text": "🤲 Throw gently and level.",
+      "needs": [
+        "c1"
+      ]
+    },
+    {
+      "id": "b3",
+      "text": "💪 Throw super hard.",
+      "needs": [
+        "c2"
+      ]
+    },
+    {
+      "id": "b4",
+      "text": "📄 Use a giant sheet of paper.",
+      "needs": [
+        "c4"
+      ]
+    }
+  ],
+  "minimum": {
+    "blocks": [
+      "b1",
+      "b2"
+    ],
+    "text": "Two tiny changes: bend the wing tips up and throw gently. Whoosh! 🛫",
+    "unit": "steps across the playground",
+    "bars": [
+      {
+        "label": "Before",
+        "value": 3
+      },
+      {
+        "label": "After",
+        "value": 15
+      }
+    ]
+  },
+  "postmortem": {
+    "prompt": "What did we think was true, but wasn't?",
+    "examples": [
+      "I thought throwing harder is always better.",
+      "I thought bigger planes fly farther."
+    ]
+  },
+  "sources": [],
+  "license": "MIT"
+}

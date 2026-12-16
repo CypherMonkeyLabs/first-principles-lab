@@ -1,0 +1,74 @@
+[
+  {
+    "who": "Aristotle",
+    "emoji": "🏛️",
+    "when": "4th century BCE",
+    "title": "What a 'beginning' is",
+    "body": "In Metaphysics Book V, a 'beginning' (archē) is described as \"the point from which a thing is first comprehensible\", the first thing from which something exists, comes to be, or becomes known. First-principles thinking is the habit of looking for that starting point.",
+    "source": "Aristotle, Metaphysics V.1, 1013a (Tredennick translation, Perseus Digital Library)",
+    "url": "https://www.perseus.tufts.edu/hopper/text.jsp?doc=Perseus%3Atext%3A1999.01.0052%3Abook%3D5%3Asection%3D1013a"
+  },
+  {
+    "who": "Euclid",
+    "emoji": "📐",
+    "when": "c. 300 BCE",
+    "title": "Build everything from a few basics",
+    "body": "Book I of the Elements opens with definitions, 5 postulates and 5 common notions, then proves proposition after proposition from them. Geometry built upward from stated basics.",
+    "source": "Euclid's Elements, Book I (D. E. Joyce edition, Clark University)",
+    "url": "https://mathcs.clarku.edu/~djoyce/elements/bookI/bookI.html"
+  },
+  {
+    "who": "René Descartes",
+    "emoji": "🪶",
+    "when": "1637",
+    "title": "Four rules for thinking",
+    "body": "Accept only what you clearly know. Divide each difficulty into as many parts as you can. Build from the simplest step by step. Review everything so nothing is left out. That's Peel, Sort and Rebuild in 17th-century words.",
+    "source": "Discourse on the Method, Part 2 (Wikisource)",
+    "url": "https://en.wikisource.org/wiki/Discourse_on_the_Method/Part_2"
+  },
+  {
+    "who": "Wright brothers",
+    "emoji": "🛩️",
+    "when": "1901",
+    "title": "Measure it yourself",
+    "body": "After disappointing glider results, the Wrights built a small wind tunnel in 1901 and measured lift and drag on many wing shapes themselves. NASA runs an interactive version you can try.",
+    "source": "NASA, \"1901 Wind Tunnel Interactive\"",
+    "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/1901-wind-tunnel-interactive/"
+  },
+  {
+    "who": "IKEA",
+    "emoji": "📦",
+    "when": "1953",
+    "title": "An inherited limit, removed",
+    "body": "'Furniture must arrive fully built' was a habit, not a law. Selling tables the customer assembles at home allowed efficient shipping and lower prices.",
+    "source": "IKEA Museum, \"Flat packs\"",
+    "url": "https://www.ikeamuseum.com/en/explore/the-story-of-ikea/flatpacks/"
+  },
+  {
+    "who": "Taiichi Ohno (Toyota)",
+    "emoji": "🏭",
+    "when": "1988 (book)",
+    "title": "Ask why, past the fuse",
+    "body": "A machine stops. Asking why repeatedly leads from a blown fuse to a missing strainer that let metal scraps into a pump. Replacing the fuse alone would have treated only the symptom.",
+    "source": "Lean Enterprise Institute lexicon, '5 Whys' (citing Ohno, 1988)",
+    "url": "https://www.lean.org/lexicon-terms/5-whys/"
+  },
+  {
+    "who": "Elon Musk (SpaceX)",
+    "emoji": "🚀",
+    "when": "Oct 2012",
+    "title": "What is a rocket made of?",
+    "body": "In a WIRED interview he describes reasoning \"from first principles rather than by analogy\": list what a rocket is made of, price those materials on the commodity market, and he found they were about 2% of a typical rocket's price.",
+    "source": "WIRED Q&A, October 2012",
+    "url": "https://www.wired.com/2012/10/ff-elon-musk-qa/"
+  },
+  {
+    "who": "Battery materials",
+    "emoji": "🔋",
+    "when": "Sep 2012",
+    "title": "Price the parts, not the product",
+    "body": "Listing a battery's materials (cobalt, nickel, aluminium, carbon, separator polymers, a sealed can) and pricing them on the metals market gave about $80 per kWh, far below battery pack prices at the time.",
+    "source": "\"Foundation\" interview with Kevin Rose, 8 Sep 2012 (transcript at ~25:07)",
+    "url": "https://elonsfaq.org/i/L-s_3b5fRd8"
+  }
+]

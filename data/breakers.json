@@ -1,0 +1,27 @@
+[
+  {
+    "emoji": "🔍",
+    "name": "Evidence",
+    "q": "How do I know this is true?"
+  },
+  {
+    "emoji": "🔄",
+    "name": "Flip",
+    "q": "What would have to be true for this to be false?"
+  },
+  {
+    "emoji": "🧭",
+    "name": "Origin",
+    "q": "Who decided this, and does that reason still hold?"
+  },
+  {
+    "emoji": "⚖️",
+    "name": "Law or habit",
+    "q": "Is this a law of nature, or just a habit?"
+  },
+  {
+    "emoji": "🌱",
+    "name": "Zero-base",
+    "q": "If I started from zero today, would I still choose this?"
+  }
+]

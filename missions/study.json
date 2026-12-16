@@ -1,0 +1,265 @@
+{
+  "id": "study",
+  "title": "Reading the textbook a third time",
+  "emoji": "📚",
+  "audience": "adult",
+  "domain": "Study plan",
+  "level": 3,
+  "minutes": 8,
+  "order": 3,
+  "problem": "Jordan has a networking certification exam in 6 weeks. The plan: reread the 600-page guide a third time and highlight more. Latest practice test: 52%. The practice pass mark is 70%.",
+  "goal": {
+    "prompt": "What is Jordan's real goal?",
+    "options": [
+      {
+        "text": "Finish reading the guide three times.",
+        "kind": "solution",
+        "why": "Counts effort, not results. You can finish all three reads and still fail."
+      },
+      {
+        "text": "Feel less anxious about the exam.",
+        "kind": "symptom",
+        "why": "Calm usually follows evidence of progress; chasing calm directly doesn't move the score."
+      },
+      {
+        "text": "Score 80%+ on fresh practice questions by week 5, so the real exam has a safety margin.",
+        "kind": "real",
+        "why": "Measures the thing the exam measures, with a buffer and a checkpoint before exam day."
+      }
+    ]
+  },
+  "layers": [
+    {
+      "why": "Why only 52%?",
+      "branches": [
+        {
+          "text": "Pages feel familiar, answers don't come",
+          "claims": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "text": "Running out of time",
+          "claims": [
+            "c3",
+            "c4"
+          ]
+        }
+      ]
+    },
+    {
+      "why": "Why keep rereading?",
+      "branches": [
+        {
+          "text": "How progress is measured",
+          "claims": [
+            "c5",
+            "c6"
+          ]
+        }
+      ]
+    },
+    {
+      "why": "Why trust this method?",
+      "branches": [
+        {
+          "text": "Old habits",
+          "claims": [
+            "c7",
+            "c8"
+          ]
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "70% of the wrong answers were on topics Jordan had already highlighted.",
+      "kind": "fact",
+      "why": "Checked by matching wrong answers to highlighted pages."
+    },
+    {
+      "id": "c2",
+      "text": "Highlighting and rereading is how material gets learned.",
+      "kind": "assumption",
+      "why": "Feels productive; Jordan's own results disagree.",
+      "crack": {
+        "breaker": 0,
+        "finding": "Jordan's misses came from highlighted pages. Recognising a page isn't the same as recalling it. Learning research on 'retrieval practice' (testing yourself) points the same way.",
+        "verdict": "inherited"
+      }
+    },
+    {
+      "id": "c3",
+      "text": "Jordan averaged 2.1 minutes per question; the test allows about 1.2.",
+      "kind": "fact",
+      "why": "Timed on the last practice test."
+    },
+    {
+      "id": "c4",
+      "text": "Speed will come by itself once I know the material.",
+      "kind": "assumption",
+      "why": "A hope, not an observation.",
+      "crack": {
+        "breaker": 1,
+        "finding": "If speed came by itself, time per question would drop as reading went up. It stayed flat for 3 weeks. Speed is its own skill, and timed sets train it.",
+        "verdict": "inherited"
+      }
+    },
+    {
+      "id": "c5",
+      "text": "Hours spent with the book measure progress.",
+      "kind": "assumption",
+      "why": "Hours are an input; the exam scores output.",
+      "crack": {
+        "breaker": 3,
+        "finding": "No law says hours equal learning. The exam counts correct answers under time, so track 'questions right per day' instead.",
+        "verdict": "inherited"
+      }
+    },
+    {
+      "id": "c6",
+      "text": "Without notes, Jordan can explain only 2 of the 10 chapter topics out loud.",
+      "kind": "fact",
+      "why": "Tried it, out loud, with a timer."
+    },
+    {
+      "id": "c7",
+      "text": "This method worked in school, so it works now.",
+      "kind": "assumption",
+      "why": "Different problem, same tool.",
+      "crack": {
+        "breaker": 2,
+        "finding": "School tests were often next-day recall of one short chapter. A 600-page exam six weeks out is a different problem; the old method fit the old problem.",
+        "verdict": "partly"
+      }
+    },
+    {
+      "id": "c8",
+      "text": "Practice questions show exactly which topics are weak, instantly.",
+      "kind": "fact",
+      "why": "Each wrong answer points to a topic."
+    }
+  ],
+  "fermi": {
+    "question": "If Jordan does 25 practice questions a day, 5 days a week, for 5 weeks, about how many questions is that?",
+    "unit": "questions",
+    "min": 0,
+    "max": 2000,
+    "step": 25,
+    "answer": 625,
+    "steps": [
+      "25 a day × 5 days = 125 a week.",
+      "× 5 weeks.",
+      "≈ 625 questions, each one a small test with instant feedback, compared with about 0 tests during a third reread."
+    ]
+  },
+  "blocks": [
+    {
+      "id": "b1",
+      "text": "Reread the whole guide a third time.",
+      "needs": [
+        "c2",
+        "c5"
+      ]
+    },
+    {
+      "id": "b2",
+      "text": "25 mixed questions daily; reread ONLY the pages behind wrong answers.",
+      "needs": [
+        "c1",
+        "c8"
+      ]
+    },
+    {
+      "id": "b3",
+      "text": "Explain each chapter out loud in 2 minutes, no notes.",
+      "needs": [
+        "c6"
+      ]
+    },
+    {
+      "id": "b4",
+      "text": "Two timed 30-question sets per week at 1.2 min each.",
+      "needs": [
+        "c3"
+      ]
+    },
+    {
+      "id": "b5",
+      "text": "Buy a second, thicker textbook.",
+      "needs": [
+        "c5"
+      ]
+    },
+    {
+      "id": "b6",
+      "text": "Study 6 hours straight every Saturday.",
+      "needs": [
+        "c5",
+        "c7"
+      ]
+    }
+  ],
+  "minimum": {
+    "blocks": [
+      "b2",
+      "b4"
+    ],
+    "text": "Test first, read second: daily mixed questions decide what to reread, and timed sets train the speed gap. Explaining out loud is a strong extra, not the core.",
+    "unit": "practice score (%)",
+    "bars": [
+      {
+        "label": "Now",
+        "value": 52
+      },
+      {
+        "label": "Practice pass mark",
+        "value": 70
+      },
+      {
+        "label": "Week-5 target",
+        "value": 80
+      }
+    ]
+  },
+  "postmortem": {
+    "prompt": "What did you believe that turned out wrong?",
+    "examples": [
+      "I measured hours instead of answers.",
+      "Familiar pages felt like knowledge. Recall is the real test.",
+      "I assumed speed would follow knowledge; it's a separate skill."
+    ]
+  },
+  "twin": {
+    "title": "The 200-day app streak",
+    "surface": "Learning Spanish with a daily app, but freezing in real conversations.",
+    "claims": [
+      {
+        "text": "The app shows a 200-day streak.",
+        "kind": "fact",
+        "why": "Displayed by the app."
+      },
+      {
+        "text": "A long streak means I can hold a conversation.",
+        "kind": "assumption",
+        "why": "Input time mistaken for output skill."
+      },
+      {
+        "text": "I froze when a waiter asked a simple question.",
+        "kind": "fact",
+        "why": "It happened."
+      },
+      {
+        "text": "Speaking practice is only for advanced learners.",
+        "kind": "assumption",
+        "why": "An inherited rule that delays the real test."
+      }
+    ],
+    "mapping": "Same skeleton as Jordan's exam: time-on-material (streak ↔ rereading) is mistaken for the output skill (speaking ↔ answering under time). The fix is the same: practise the output."
+  },
+  "sources": [],
+  "license": "MIT"
+}

@@ -1,0 +1,259 @@
+{
+  "id": "career",
+  "title": "\"One more certificate, then I'll apply\"",
+  "emoji": "🧗",
+  "audience": "adult",
+  "domain": "Career",
+  "level": 5,
+  "minutes": 9,
+  "order": 5,
+  "problem": "Riley has worked 3 years on an IT help desk and wants a junior cloud role. Two certificates are in progress, zero applications have gone out in 8 months, and the plan is \"one more cert before anyone will hire me.\" (A made-up example.)",
+  "goal": {
+    "prompt": "What is Riley actually after?",
+    "options": [
+      {
+        "text": "Collect three more certificates.",
+        "kind": "solution",
+        "why": "A means that can grow forever without ever reaching the end."
+      },
+      {
+        "text": "Stop feeling behind when friends post new jobs.",
+        "kind": "symptom",
+        "why": "The feeling is real, but it's a signal, not the target."
+      },
+      {
+        "text": "Land a junior cloud role within about 9 months by showing hiring managers I can do the work.",
+        "kind": "real",
+        "why": "Defines success by the outcome and by the evidence that gets it."
+      }
+    ]
+  },
+  "layers": [
+    {
+      "why": "Why zero applications?",
+      "branches": [
+        {
+          "text": "\"Not qualified yet\"",
+          "claims": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "text": "Fear of hearing no",
+          "claims": [
+            "c3",
+            "c4"
+          ]
+        }
+      ]
+    },
+    {
+      "why": "Why another certificate?",
+      "branches": [
+        {
+          "text": "What employers check",
+          "claims": [
+            "c5",
+            "c6"
+          ]
+        }
+      ]
+    },
+    {
+      "why": "What does Riley already have?",
+      "branches": [
+        {
+          "text": "Existing work",
+          "claims": [
+            "c7",
+            "c8"
+          ]
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "A posting lists 10 requirements, so I must meet all 10 before applying.",
+      "kind": "assumption",
+      "why": "Treats a wish list as a hard gate.",
+      "crack": {
+        "breaker": 0,
+        "finding": "Postings are wish lists written by busy people, and people often get interviews meeting most, not all, of them. 6 of 10 is a reason to apply, not to wait.",
+        "verdict": "partly"
+      }
+    },
+    {
+      "id": "c2",
+      "text": "Riley meets 6 of the 10 listed requirements on the 5 saved postings, on average.",
+      "kind": "fact",
+      "why": "Counted line by line."
+    },
+    {
+      "id": "c3",
+      "text": "A rejection would prove I'm not good enough.",
+      "kind": "assumption",
+      "why": "Reads one noisy signal as a verdict.",
+      "crack": {
+        "breaker": 1,
+        "finding": "Rejections are mostly noise: timing, internal candidates, budgets. One 'no' says little about skill. Zero applications guarantees zero offers.",
+        "verdict": "inherited"
+      }
+    },
+    {
+      "id": "c4",
+      "text": "A tailored application takes about 30–45 minutes.",
+      "kind": "fact",
+      "why": "Timed on two practice applications."
+    },
+    {
+      "id": "c5",
+      "text": "Certificates are the main thing hiring managers check.",
+      "kind": "assumption",
+      "why": "Possible for some roles; not what the saved postings say.",
+      "crack": {
+        "breaker": 2,
+        "finding": "Riley's saved postings mostly ask for evidence of doing the work. A certificate is one signal; a small public project that matches the posting shows the actual skill.",
+        "verdict": "partly"
+      }
+    },
+    {
+      "id": "c6",
+      "text": "3 of the 5 saved postings ask for hands-on automation; none require a specific extra certificate.",
+      "kind": "fact",
+      "why": "Read straight from the postings."
+    },
+    {
+      "id": "c7",
+      "text": "At work, Riley wrote a script that creates new user accounts automatically, saving the team time every week.",
+      "kind": "fact",
+      "why": "It exists and runs."
+    },
+    {
+      "id": "c8",
+      "text": "Help-desk work doesn't count as real technical experience.",
+      "kind": "assumption",
+      "why": "A label, not a description of the work.",
+      "crack": {
+        "breaker": 3,
+        "finding": "Automating account creation is real automation. Written as problem → what I built → result, 'help desk' becomes 'automation experience'.",
+        "verdict": "inherited"
+      }
+    }
+  ],
+  "fermi": {
+    "question": "Suppose about 1 in 15 tailored applications leads to an interview (a rough guess to replace with your own numbers). About how many applications for 4 interviews?",
+    "unit": "applications",
+    "min": 0,
+    "max": 300,
+    "step": 5,
+    "answer": 60,
+    "steps": [
+      "4 interviews × 15 applications each.",
+      "≈ 60 applications.",
+      "At 5 a week, that's about 12 weeks, often shorter than another certificate course. Track your real rate after 20 and update."
+    ]
+  },
+  "blocks": [
+    {
+      "id": "b1",
+      "text": "Finish two more certificates before applying anywhere.",
+      "needs": [
+        "c5"
+      ]
+    },
+    {
+      "id": "b2",
+      "text": "Apply to 5 roles a week where I meet about 60% or more.",
+      "needs": [
+        "c2",
+        "c4"
+      ]
+    },
+    {
+      "id": "b3",
+      "text": "Build one small public project matching the most-requested skill.",
+      "needs": [
+        "c6"
+      ]
+    },
+    {
+      "id": "b4",
+      "text": "Rewrite the résumé line: problem → script I built → result.",
+      "needs": [
+        "c7"
+      ]
+    },
+    {
+      "id": "b5",
+      "text": "Wait until I feel ready.",
+      "needs": [
+        "c3"
+      ]
+    },
+    {
+      "id": "b6",
+      "text": "Only apply to perfect-match roles.",
+      "needs": [
+        "c1"
+      ]
+    }
+  ],
+  "minimum": {
+    "blocks": [
+      "b2",
+      "b4"
+    ],
+    "text": "Start sending applications now and describe the automation Riley already did. The project is a strong third step; certificates can continue alongside, not in front.",
+    "unit": "applications in 12 weeks",
+    "bars": [
+      {
+        "label": "Old plan",
+        "value": 0
+      },
+      {
+        "label": "Lean plan",
+        "value": 60
+      }
+    ]
+  },
+  "postmortem": {
+    "prompt": "What did you believe that turned out wrong?",
+    "examples": [
+      "I treated job postings as hard gates instead of wish lists.",
+      "I called my own automation work 'just help desk'.",
+      "I waited to feel ready, but readiness came from evidence I could have been collecting."
+    ]
+  },
+  "twin": {
+    "title": "The dumpling stall that waits for a kitchen",
+    "surface": "Someone wants to sell dumplings but says they need their own commercial kitchen first.",
+    "claims": [
+      {
+        "text": "Two neighbours have asked to buy the dumplings.",
+        "kind": "fact",
+        "why": "Real requests."
+      },
+      {
+        "text": "I need my own kitchen before selling anything.",
+        "kind": "assumption",
+        "why": "Same shape as 'one more certificate'."
+      },
+      {
+        "text": "Shared, rent-by-the-hour kitchens exist in many cities.",
+        "kind": "fact",
+        "why": "Checkable locally."
+      },
+      {
+        "text": "Nobody buys from a tiny stall.",
+        "kind": "assumption",
+        "why": "Untested; the neighbours say otherwise."
+      }
+    ],
+    "mapping": "Same skeleton as Riley's career: waiting for a big credential or asset instead of running a small test that produces evidence. Certificate ↔ owned kitchen; one application ↔ one market day."
+  },
+  "sources": [],
+  "license": "MIT"
+}

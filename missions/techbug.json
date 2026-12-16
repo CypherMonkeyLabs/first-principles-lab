@@ -1,0 +1,264 @@
+{
+  "id": "techbug",
+  "title": "\"The site is slow. Buy a bigger server?\"",
+  "emoji": "🐢",
+  "audience": "adult",
+  "domain": "Tech bug",
+  "level": 4,
+  "minutes": 9,
+  "order": 4,
+  "problem": "A small online shop's product page takes about 6 seconds to appear on phones. The proposal: upgrade the server from $80 to $320 a month. Before paying, the team gathers a few measurements.",
+  "goal": {
+    "prompt": "What does the shop actually need?",
+    "options": [
+      {
+        "text": "Upgrade to the bigger server.",
+        "kind": "solution",
+        "why": "A fix chosen before the cause is known."
+      },
+      {
+        "text": "Stop customers complaining in reviews.",
+        "kind": "symptom",
+        "why": "Complaints are a signal. Hiding them leaves the slow page."
+      },
+      {
+        "text": "Product page usable in under 2.5 s on a mid-range phone, measured before and after, at the lowest cost.",
+        "kind": "real",
+        "why": "A number, a device, a method of measuring and a cost limit. 2.5 s matches a widely used 'good' threshold for main-content load time."
+      }
+    ]
+  },
+  "layers": [
+    {
+      "why": "Where do the 6 seconds go?",
+      "branches": [
+        {
+          "text": "On the server",
+          "claims": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "text": "In the browser",
+          "claims": [
+            "c3",
+            "c4"
+          ]
+        }
+      ]
+    },
+    {
+      "why": "Why is the page so heavy?",
+      "branches": [
+        {
+          "text": "The hero photo",
+          "claims": [
+            "c5",
+            "c6"
+          ]
+        }
+      ]
+    },
+    {
+      "why": "Why reach for a bigger server?",
+      "branches": [
+        {
+          "text": "Instinct vs. measurement",
+          "claims": [
+            "c7",
+            "c8"
+          ]
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Server CPU averages 12% and peaks at 30% at lunchtime.",
+      "kind": "fact",
+      "why": "From the hosting dashboard."
+    },
+    {
+      "id": "c2",
+      "text": "A slow site means a weak server.",
+      "kind": "assumption",
+      "why": "Common rule of thumb, not checked here.",
+      "crack": {
+        "breaker": 0,
+        "finding": "The server is idle most of the time and answers in about 0.3 s. Even a 4× bigger server can only shave part of that 0.3 s; the rest happens in the browser.",
+        "verdict": "inherited"
+      }
+    },
+    {
+      "id": "c3",
+      "text": "The network waterfall shows a 4.8 MB hero photo and 3 chat/analytics scripts loading before the content.",
+      "kind": "fact",
+      "why": "Seen in the browser's developer tools."
+    },
+    {
+      "id": "c4",
+      "text": "Customers expect a giant full-quality photo.",
+      "kind": "assumption",
+      "why": "Nobody asked customers or tested it.",
+      "crack": {
+        "breaker": 1,
+        "finding": "On a phone the photo is drawn about 400 pixels wide. Every pixel beyond that is downloaded and thrown away; people see the same picture either way.",
+        "verdict": "inherited"
+      }
+    },
+    {
+      "id": "c5",
+      "text": "The photo is the camera original, 6000 × 4000 pixels, shown about 400 px wide on phones.",
+      "kind": "fact",
+      "why": "File properties vs. the size on screen."
+    },
+    {
+      "id": "c6",
+      "text": "Compressing images makes products look cheap.",
+      "kind": "assumption",
+      "why": "A fear, testable in five minutes.",
+      "crack": {
+        "breaker": 3,
+        "finding": "Not a law, a worry. Put a resized, compressed copy next to the original on a real phone: at the size shown, they look the same. Judge quality at display size.",
+        "verdict": "inherited"
+      }
+    },
+    {
+      "id": "c7",
+      "text": "Spending more is the safe, professional choice.",
+      "kind": "assumption",
+      "why": "Feels responsible; it isn't evidence.",
+      "crack": {
+        "breaker": 2,
+        "finding": "That's a feeling, not a measurement. The safe choice is the tested one: change one thing, measure again, keep what helps.",
+        "verdict": "inherited"
+      }
+    },
+    {
+      "id": "c8",
+      "text": "Time to first byte is about 0.3 s; the other ~5.5 s happen in the browser.",
+      "kind": "fact",
+      "why": "From the same waterfall."
+    }
+  ],
+  "fermi": {
+    "question": "About how long does a 4.8 MB photo take to download on a phone connection of about 10 megabits per second?",
+    "unit": "seconds",
+    "min": 0,
+    "max": 20,
+    "step": 0.1,
+    "answer": 3.8,
+    "steps": [
+      "4.8 megabytes × 8 bits per byte ≈ 38 megabits.",
+      "38 ÷ 10 megabits per second.",
+      "≈ 3.8 seconds, most of the 6-second wait, from one photo."
+    ]
+  },
+  "blocks": [
+    {
+      "id": "b1",
+      "text": "Upgrade the server: $80 → $320 a month.",
+      "needs": [
+        "c2"
+      ]
+    },
+    {
+      "id": "b2",
+      "text": "Resize the hero photo to ~800 px wide in a modern format, with responsive sizes.",
+      "needs": [
+        "c5",
+        "c3"
+      ]
+    },
+    {
+      "id": "b3",
+      "text": "Load the chat and analytics scripts after the main content.",
+      "needs": [
+        "c3"
+      ]
+    },
+    {
+      "id": "b4",
+      "text": "Measure on a real mid-range phone before and after each change.",
+      "needs": [
+        "c8"
+      ]
+    },
+    {
+      "id": "b5",
+      "text": "Add a second server behind a load balancer.",
+      "needs": [
+        "c2"
+      ]
+    },
+    {
+      "id": "b6",
+      "text": "Rewrite the whole site in a new framework.",
+      "needs": [
+        "c7"
+      ]
+    }
+  ],
+  "minimum": {
+    "blocks": [
+      "b2",
+      "b3",
+      "b4"
+    ],
+    "text": "The time is spent downloading and running things in the browser, so fix those first and measure each change. The server upgrade can wait until a measurement points at the server.",
+    "unit": "seconds to load on a phone (estimates)",
+    "bars": [
+      {
+        "label": "Now",
+        "value": 6
+      },
+      {
+        "label": "Bigger server (estimate)",
+        "value": 5.8
+      },
+      {
+        "label": "Lean fix (estimate)",
+        "value": 2.3
+      }
+    ]
+  },
+  "postmortem": {
+    "prompt": "What did you believe that turned out wrong?",
+    "examples": [
+      "I assumed 'slow' meant 'server'. The measurement said 'browser'.",
+      "I was about to spend $240 a month to speed up the 0.3 s that wasn't the problem.",
+      "I judged image quality by file size instead of by what people see."
+    ]
+  },
+  "twin": {
+    "title": "The 'slow' office Wi-Fi",
+    "surface": "An office wants a pricier router because 'the Wi-Fi is slow'.",
+    "claims": [
+      {
+        "text": "A speed test next to the router is fast.",
+        "kind": "fact",
+        "why": "Measured."
+      },
+      {
+        "text": "A speed test in the back room, through two walls, is very slow.",
+        "kind": "fact",
+        "why": "Measured."
+      },
+      {
+        "text": "Slow Wi-Fi means we need a more expensive router.",
+        "kind": "assumption",
+        "why": "Same shape as 'slow site = weak server'."
+      },
+      {
+        "text": "Everyone's connection is slow.",
+        "kind": "assumption",
+        "why": "Only the back room was tested as slow."
+      }
+    ],
+    "mapping": "Same skeleton as the shop: measure where the time is lost before buying capacity. Idle server CPU ↔ fast speed test next to the router."
+  },
+  "sources": [],
+  "license": "MIT"
+}

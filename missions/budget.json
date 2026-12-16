@@ -1,0 +1,262 @@
+{
+  "id": "budget",
+  "title": "\"I need a raise before I can save\"",
+  "emoji": "💸",
+  "audience": "adult",
+  "domain": "Budget",
+  "level": 2,
+  "minutes": 8,
+  "order": 2,
+  "problem": "Alex takes home $3,600 a month and ends every month at $0, sometimes a little below. Alex's plan: wait for a raise, then start saving. Three months of bank exports are on the table.",
+  "goal": {
+    "prompt": "What does Alex really need?",
+    "options": [
+      {
+        "text": "Get a raise.",
+        "kind": "solution",
+        "why": "A raise is one possible tool. Treating it as the goal hides every other lever."
+      },
+      {
+        "text": "Stop checking the balance so it's less stressful.",
+        "kind": "symptom",
+        "why": "That removes the alarm, not the fire."
+      },
+      {
+        "text": "Keep $300+ each month and build a $1,000 cushion in about 6 months, without a miserable life.",
+        "kind": "real",
+        "why": "Concrete, time-bound, and it guards against a plan so harsh nobody would keep it."
+      }
+    ]
+  },
+  "layers": [
+    {
+      "why": "Why is nothing left at month end?",
+      "branches": [
+        {
+          "text": "Big fixed bills",
+          "claims": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "text": "Small things add up",
+          "claims": [
+            "c3",
+            "c4"
+          ]
+        }
+      ]
+    },
+    {
+      "why": "Why so many delivery orders?",
+      "branches": [
+        {
+          "text": "Weeknight evenings",
+          "claims": [
+            "c5",
+            "c6"
+          ]
+        }
+      ]
+    },
+    {
+      "why": "Why wait for a raise?",
+      "branches": [
+        {
+          "text": "The saving story",
+          "claims": [
+            "c7",
+            "c8"
+          ]
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Rent is $1,450, about 40% of take-home pay.",
+      "kind": "fact",
+      "why": "On the lease and the bank statement."
+    },
+    {
+      "id": "c2",
+      "text": "Rent is fixed, so there's nothing to do about housing.",
+      "kind": "assumption",
+      "why": "Fixed for this lease, but leases end and options exist.",
+      "crack": {
+        "breaker": 2,
+        "finding": "The lease fixes the price until renewal in 5 months, not forever. Comparing rents before renewal, or a roommate, are real options later. It's fixed for now, not fixed for life.",
+        "verdict": "partly"
+      }
+    },
+    {
+      "id": "c3",
+      "text": "Last month: 31 food-delivery orders, $612 in total.",
+      "kind": "fact",
+      "why": "Straight from the bank export."
+    },
+    {
+      "id": "c4",
+      "text": "Delivery is cheaper than buying groceries that go bad.",
+      "kind": "assumption",
+      "why": "It feels true, but nobody has done the maths.",
+      "crack": {
+        "breaker": 0,
+        "finding": "An average order is about $20. A simple home meal is a few dollars. Even throwing some groceries away, delivery costs several times more per meal.",
+        "verdict": "inherited"
+      }
+    },
+    {
+      "id": "c5",
+      "text": "27 of the 31 orders were placed after 8 PM on workdays.",
+      "kind": "fact",
+      "why": "Timestamps in the export."
+    },
+    {
+      "id": "c6",
+      "text": "After work I'm too tired to cook, so there's no other option.",
+      "kind": "assumption",
+      "why": "The tiredness is real; 'no other option' is the assumption.",
+      "crack": {
+        "breaker": 1,
+        "finding": "If tiredness forced delivery, it'd happen every night. It clusters on workdays after 8 PM, when nothing is ready. A meal already in the fridge removes the decision, not the tiredness.",
+        "verdict": "inherited"
+      }
+    },
+    {
+      "id": "c7",
+      "text": "Saving only works once income is bigger.",
+      "kind": "assumption",
+      "why": "Treats one side of the equation as the only side.",
+      "crack": {
+        "breaker": 3,
+        "finding": "Savings = income − spending. Both sides move. Delivery ($612) plus subscriptions ($138) is $750 a month on the spending side, bigger than most raises.",
+        "verdict": "inherited"
+      }
+    },
+    {
+      "id": "c8",
+      "text": "9 subscriptions charge $138 a month; only 3 were used last month.",
+      "kind": "fact",
+      "why": "Bank export plus each app's usage history."
+    }
+  ],
+  "fermi": {
+    "question": "If half the delivery orders became home meals at about $4 each, and the 6 unused subscriptions (about $90 together) were cancelled, roughly how much is freed each month?",
+    "unit": "$ / month",
+    "min": 0,
+    "max": 1000,
+    "step": 10,
+    "answer": 330,
+    "steps": [
+      "Half of 31 orders ≈ 15 meals.",
+      "Each swap saves about $20 − $4 = $16, so 15 × $16 ≈ $240.",
+      "Plus about $90 of unused subscriptions.",
+      "≈ $330 a month, already past the $300 goal, with no raise needed."
+    ]
+  },
+  "blocks": [
+    {
+      "id": "b1",
+      "text": "Ask for a raise and save nothing until it arrives.",
+      "needs": [
+        "c7"
+      ]
+    },
+    {
+      "id": "b2",
+      "text": "Cook twice on Sunday: 4 boxed weeknight dinners.",
+      "needs": [
+        "c5",
+        "c3"
+      ]
+    },
+    {
+      "id": "b3",
+      "text": "Cancel the 6 subscriptions not used last month.",
+      "needs": [
+        "c8"
+      ]
+    },
+    {
+      "id": "b4",
+      "text": "Auto-transfer $300 to a separate account on payday.",
+      "needs": [
+        "c3",
+        "c8"
+      ]
+    },
+    {
+      "id": "b5",
+      "text": "Break the lease now to find cheaper rent.",
+      "needs": [
+        "c2"
+      ]
+    },
+    {
+      "id": "b6",
+      "text": "Calendar reminder 60 days before renewal: compare rents.",
+      "needs": [
+        "c1"
+      ]
+    }
+  ],
+  "minimum": {
+    "blocks": [
+      "b2",
+      "b3",
+      "b4"
+    ],
+    "text": "Fix the two leaks the data actually shows (weeknight delivery, unused subscriptions), then make saving automatic so it doesn't depend on willpower at month end.",
+    "unit": "$ left at month end",
+    "bars": [
+      {
+        "label": "Now",
+        "value": 0
+      },
+      {
+        "label": "Lean plan (estimate)",
+        "value": 330
+      }
+    ]
+  },
+  "postmortem": {
+    "prompt": "What did you believe that turned out wrong?",
+    "examples": [
+      "I thought my problem was income. Most of the gap was two leaks I could see in my own export.",
+      "I believed 'too tired' meant 'no option'. It meant 'no plan ready at 8 PM'.",
+      "I treated rent as fixed forever when it's only fixed until renewal."
+    ]
+  },
+  "twin": {
+    "title": "The cloud bill that doubled",
+    "surface": "A small team says it needs a bigger budget for its cloud bill.",
+    "claims": [
+      {
+        "text": "40% of the bill comes from 3 test servers left running overnight.",
+        "kind": "fact",
+        "why": "Visible in the billing breakdown."
+      },
+      {
+        "text": "Cloud is just expensive; we need more budget.",
+        "kind": "assumption",
+        "why": "Same shape as 'I need a raise'."
+      },
+      {
+        "text": "Nobody has logged into 2 of those servers in 30 days.",
+        "kind": "fact",
+        "why": "Login history is checkable."
+      },
+      {
+        "text": "We can't turn anything off; someone might need it.",
+        "kind": "assumption",
+        "why": "A fear, not a measured limit."
+      }
+    ],
+    "mapping": "Same skeleton as Alex's budget: 'we need more income' while unused recurring spend hides in plain sight. Unused subscriptions ↔ idle servers."
+  },
+  "sources": [],
+  "license": "MIT"
+}

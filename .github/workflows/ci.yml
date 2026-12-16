@@ -1,0 +1,36 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate missions against the schema
+        run: node scripts/validate.mjs
+      - name: Unit tests
+        run: node --test tests/unit.test.mjs
+  browser-gate:
+    runs-on: ubuntu-latest
+    needs: validate-and-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright and axe-core
+        run: |
+          npm i --no-save playwright@1 @axe-core/playwright@4
+          npx playwright install --with-deps chromium
+      - name: Serve under the Pages base path and run the release gate
+        run: |
+          mkdir -p ../site && ln -s "$PWD" ../site/first-principles-lab
+          (cd ../site && python3 -m http.server 8000 &) && sleep 1
+          BASE=http://localhost:8000/first-principles-lab/ OUT=qa-out SHOTS=0 node tests/e2e/gate.mjs

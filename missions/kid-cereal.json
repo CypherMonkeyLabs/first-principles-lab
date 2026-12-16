@@ -1,0 +1,165 @@
+{
+  "id": "kid-cereal",
+  "title": "The soggy cereal mystery",
+  "emoji": "🥣",
+  "audience": "kid",
+  "domain": "Kitchen",
+  "level": 1,
+  "minutes": 5,
+  "order": 6,
+  "problem": "Mia's cereal is always soggy before she finishes. Yuck! Let's find out why and fix it.",
+  "goal": {
+    "prompt": "What does Mia really want?",
+    "options": [
+      {
+        "text": "Eat really, really fast.",
+        "kind": "solution",
+        "why": "That's one idea, but breakfast is not a race!"
+      },
+      {
+        "text": "Stop saying 'yuck'.",
+        "kind": "symptom",
+        "why": "The 'yuck' happens because of the soggy cereal."
+      },
+      {
+        "text": "Crunchy cereal from the first bite to the last.",
+        "kind": "real",
+        "why": "That's what she wants! 🎯"
+      }
+    ]
+  },
+  "layers": [
+    {
+      "why": "Why is it soggy?",
+      "branches": [
+        {
+          "text": "The milk",
+          "claims": [
+            "c1",
+            "c2"
+          ]
+        }
+      ]
+    },
+    {
+      "why": "Why does it sit so long?",
+      "branches": [
+        {
+          "text": "Breakfast time",
+          "claims": [
+            "c3"
+          ]
+        }
+      ]
+    },
+    {
+      "why": "Why must it be that way?",
+      "branches": [
+        {
+          "text": "The rules we think we have",
+          "claims": [
+            "c4"
+          ]
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "emoji": "🥛",
+      "text": "Cereal gets soft after sitting in milk.",
+      "kind": "fact",
+      "why": "Try it: wait 5 minutes and squish one."
+    },
+    {
+      "id": "c2",
+      "emoji": "🫗",
+      "text": "You have to pour ALL the milk at the start.",
+      "kind": "assumption",
+      "why": "Who said so? Nobody!",
+      "crack": {
+        "breaker": 2,
+        "finding": "That's just how we usually do it. You can pour a little milk, eat, and pour more.",
+        "verdict": "inherited"
+      }
+    },
+    {
+      "id": "c3",
+      "emoji": "📺",
+      "text": "Mia eats slowly while watching cartoons.",
+      "kind": "fact",
+      "why": "We can watch and see."
+    },
+    {
+      "id": "c4",
+      "emoji": "🍽️",
+      "text": "Cereal must be eaten in a bowl with milk on top.",
+      "kind": "assumption",
+      "why": "Is that a rule of nature? Nope.",
+      "crack": {
+        "breaker": 3,
+        "finding": "Not a law! Some people dip cereal in a cup of milk, a spoonful at a time.",
+        "verdict": "inherited"
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "id": "b1",
+      "text": "🥄 Pour a little milk at a time.",
+      "needs": [
+        "c1"
+      ]
+    },
+    {
+      "id": "b2",
+      "text": "🥛 Keep milk in a cup and dip each spoonful.",
+      "needs": [
+        "c1",
+        "c3"
+      ]
+    },
+    {
+      "id": "b3",
+      "text": "🏎️ Eat super fast.",
+      "needs": [
+        "c2"
+      ]
+    },
+    {
+      "id": "b4",
+      "text": "🧊 Pour ALL the milk, but extra cold.",
+      "needs": [
+        "c2",
+        "c4"
+      ]
+    }
+  ],
+  "minimum": {
+    "blocks": [
+      "b1"
+    ],
+    "text": "Just one change: a little milk at a time. Crunchy to the end! 🎉",
+    "unit": "crunchy bites",
+    "bars": [
+      {
+        "label": "Before",
+        "value": 5
+      },
+      {
+        "label": "After",
+        "value": 20
+      }
+    ]
+  },
+  "postmortem": {
+    "prompt": "What did we think was true, but wasn't?",
+    "examples": [
+      "I thought all the milk has to go in first.",
+      "I thought cereal only works in a bowl."
+    ]
+  },
+  "sources": [],
+  "license": "MIT"
+}
